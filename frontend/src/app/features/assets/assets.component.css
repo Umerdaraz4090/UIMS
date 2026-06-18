@@ -1,0 +1,362 @@
+.assets-viewport {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-section h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.add-btn {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+
+/* Add Asset Form Card */
+.add-form-container {
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Filter panel */
+.filter-panel {
+  padding: 16px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 42px;
+}
+
+.search-input mat-icon {
+  color: var(--text-secondary);
+  margin-right: 8px;
+}
+
+.search-input input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  width: 100%;
+  height: 100%;
+  outline: none;
+  font-size: 14px;
+}
+
+.select-filter select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  height: 42px;
+  width: 100%;
+  padding: 0 12px;
+  outline: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.select-filter select option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Content Row splitting Table & Sidebar Details */
+.content-row {
+  display: flex;
+  gap: 16px;
+  height: 60vh;
+  overflow: hidden;
+}
+
+.table-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.table-container.shrink {
+  flex: 0.65;
+}
+
+.table-header {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.assets-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.assets-table th {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.assets-table td {
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.clickable-row {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.clickable-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Detail panel sidebar */
+.detail-panel {
+  flex: 0.35;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid var(--border-color);
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-color);
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.qr-code {
+  width: 120px;
+  height: 120px;
+}
+
+.qr-label {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-section h4 {
+  font-size: 13px;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding-bottom: 4px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.info-item .lbl {
+  color: var(--text-secondary);
+}
+
+.info-item .val {
+  font-weight: 500;
+}
+
+.status-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.status-actions button {
+  flex: 1;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Badge colors */
+.badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.Available { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
+.badge.Assigned { background: rgba(59, 130, 246, 0.1); color: var(--color-info); }
+.badge.Damaged { background: rgba(239, 68, 68, 0.1); color: var(--color-danger); }
+.badge.UnderMaintenance { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+.badge.Lost { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); }
+
+/* Edit Asset Form Card */
+.edit-form-container {
+  padding: 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+}
+
+.edit-form-container .form-header {
+  color: var(--color-primary);
+}
+
+/* Actions cell in table */
+.actions-cell {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.actions-cell button {
+  padding: 4px !important;
+  min-width: auto !important;
+}
+
+/* Edit and Delete action buttons in detail panel */
+.edit-delete-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.edit-delete-actions button {
+  width: 100%;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Asset form shared styles */
+.asset-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}

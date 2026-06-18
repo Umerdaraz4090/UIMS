@@ -1,0 +1,36 @@
+<div class="login-container">
+  <div class="login-panel glass-panel animate-fade-in">
+    <div class="login-header">
+      <mat-icon class="logo-icon">account_balance</mat-icon>
+      <h1 class="title-gradient">UIMS Portal</h1>
+      <p class="subtitle">University Inventory Management System</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Email Address</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="admin@uims.edu" autocomplete="username">
+        <mat-icon matSuffix>email</mat-icon>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Please enter a valid email</mat-error>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" autocomplete="current-password">
+        <button type="button" mat-icon-button matSuffix (click)="hidePassword.set(!hidePassword())" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword()">
+          <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" class="submit-btn" [disabled]="loginForm.invalid || isLoading()">
+        {{ isLoading() ? 'Signing In...' : 'Sign In' }}
+      </button>
+    </form>
+    
+    <div class="login-footer">
+      <p>Protected by UIMS Security</p>
+    </div>
+  </div>
+</div>

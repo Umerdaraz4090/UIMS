@@ -1,0 +1,190 @@
+.stock-viewport {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-section h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.add-btn {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+
+/* Add Item Form overlay */
+.add-form-container {
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Table layout */
+.content-row {
+  display: flex;
+  gap: 16px;
+  height: 65vh;
+  overflow: hidden;
+}
+
+.table-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.table-container.shrink {
+  flex: 0.65;
+}
+
+.table-header {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.loading-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stock-table th {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.stock-table td {
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.stock-table tr.low-stock {
+  background-color: rgba(239, 68, 68, 0.03);
+}
+
+.qty-val {
+  font-weight: 700;
+}
+
+/* Restock side panel */
+.adjust-panel {
+  flex: 0.35;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.adjust-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.adjust-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adjust-desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.current-qty {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.current-qty span {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.adjust-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Status badges */
+.badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge.healthy { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
+.badge.low { background: rgba(239, 68, 68, 0.1); color: var(--color-danger); }

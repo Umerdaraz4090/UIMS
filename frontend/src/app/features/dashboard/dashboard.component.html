@@ -1,0 +1,135 @@
+<div class="dashboard-viewport">
+  <div class="header-section">
+    <h2 class="title-gradient">Overview Dashboard</h2>
+    <p class="subtitle">Real-time indicators of university-wide assets and inventory</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card glass-panel border-cyan">
+      <div class="stat-icon icon-cyan"><mat-icon>inventory_2</mat-icon></div>
+      <div class="stat-info">
+        <span class="stat-label">Total Assets</span>
+        <span class="stat-value">{{ stats()?.totalAssets || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass-panel border-green">
+      <div class="stat-icon icon-green"><mat-icon>check_circle</mat-icon></div>
+      <div class="stat-info">
+        <span class="stat-label">Available Items</span>
+        <span class="stat-value">{{ stats()?.availableItems || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass-panel border-blue">
+      <div class="stat-icon icon-blue"><mat-icon>assignment_ind</mat-icon></div>
+      <div class="stat-info">
+        <span class="stat-label">Assigned Items</span>
+        <span class="stat-value">{{ stats()?.assignedItems || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass-panel border-red">
+      <div class="stat-icon icon-red"><mat-icon>report_problem</mat-icon></div>
+      <div class="stat-info">
+        <span class="stat-label">Damaged Assets</span>
+        <span class="stat-value">{{ stats()?.damagedItems || 0 }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card glass-panel border-orange">
+      <div class="stat-icon icon-orange"><mat-icon>warning</mat-icon></div>
+      <div class="stat-info">
+        <span class="stat-label">Low Stock Alerts</span>
+        <span class="stat-value">{{ stats()?.lowStockAlerts || 0 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-row">
+    <div class="chart-container glass-panel">
+      <h3>Department-wise Assets</h3>
+      <div class="chart-wrapper">
+        @if (barChartData.datasets.length > 0) {
+          <canvas baseChart
+            [data]="barChartData"
+            [options]="barChartOptions"
+            [type]="'bar'">
+          </canvas>
+        }
+      </div>
+    </div>
+
+    <div class="chart-container glass-panel">
+      <h3>Asset Categories</h3>
+      <div class="chart-wrapper">
+        @if (doughnutChartData.datasets.length > 0) {
+          <canvas baseChart
+            [data]="doughnutChartData"
+            [options]="doughnutChartOptions"
+            [type]="'doughnut'">
+          </canvas>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Lists -->
+  <div class="lists-row">
+    <div class="list-container glass-panel">
+      <h3>Recently Added Assets</h3>
+      <div class="table-wrapper">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Asset ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Department</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (asset of stats()?.recentlyAddedAssets; track asset.id) {
+              <tr>
+                <td><span class="asset-code">{{ asset.assetId }}</span></td>
+                <td>{{ asset.name }}</td>
+                <td>{{ asset.categoryName }}</td>
+                <td>{{ asset.departmentName }}</td>
+                <td><span class="badge" [class]="asset.status">{{ asset.status }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="list-container glass-panel">
+      <h3>Recent Transactions</h3>
+      <div class="table-wrapper">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Target Entity</th>
+              <th>User</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (log of stats()?.recentTransactions; track log.id) {
+              <tr>
+                <td>{{ log.action }}</td>
+                <td>{{ log.entity }} ({{ log.entityId }})</td>
+                <td>{{ log.userName }}</td>
+                <td>{{ log.timestamp | date:'shortTime' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

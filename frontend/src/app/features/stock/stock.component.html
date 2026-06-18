@@ -1,0 +1,177 @@
+<div class="stock-viewport">
+  <div class="header-section">
+    <div>
+      <h2 class="title-gradient">Consumable & Stock Levels</h2>
+      <p class="subtitle">Monitor quantities, configure minimum level limits, restock consumables and get alerts</p>
+    </div>
+
+    @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+      <button mat-raised-button color="primary" class="add-btn" (click)="isAddingItem.set(true)">
+        <mat-icon>add</mat-icon> Add New Item
+      </button>
+    }
+  </div>
+
+  <!-- Add Item Form overlay -->
+  @if (isAddingItem()) {
+    <div class="add-form-container glass-panel animate-fade-in">
+      <div class="form-header">
+        <h3>Create Consumable Entry</h3>
+        <button mat-icon-button (click)="isAddingItem.set(false)"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <form [formGroup]="stockForm" (ngSubmit)="onSubmitStock()" class="stock-form">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Item Name</mat-label>
+            <input matInput formControlName="name" placeholder="e.g. Whiteboard Markers (Blue)">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="categoryId">
+              @for (cat of categories(); track cat.id) {
+                <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+                @for (sub of cat.subCategories; track sub.id) {
+                  <mat-option [value]="sub.id">&nbsp;&nbsp;— {{ sub.name }}</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="departmentId">
+              @for (dept of departments(); track dept.id) {
+                <mat-option [value]="dept.id">{{ dept.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Unit type</mat-label>
+            <input matInput formControlName="unit" placeholder="e.g. pieces, reams, boxes">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Initial Quantity</mat-label>
+            <input matInput type="number" formControlName="quantity">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Minimum Alert Limit</mat-label>
+            <input matInput type="number" formControlName="minimumLevel">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Location / Room</mat-label>
+            <input matInput formControlName="location" placeholder="e.g. CS Storage Room">
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="isAddingItem.set(false)">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="stockForm.invalid || isSaving()">
+            @if (isSaving()) { Saving... } @else { Save Consumable }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="content-row">
+    <!-- Stock List Table -->
+    <div class="table-container glass-panel" [class.shrink]="selectedItem()">
+      <div class="table-header">
+        <span>Displaying {{ stockItems().length }} items of {{ totalCount() }} total</span>
+      </div>
+
+      @if (isLoading()) {
+        <div class="loading-state">
+          <mat-spinner diameter="40"></mat-spinner>
+          <span>Loading stock items...</span>
+        </div>
+      } @else {
+      <div class="table-wrapper">
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Department</th>
+              <th>Quantity</th>
+              <th>Min Alert Limit</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (stockItems().length === 0) {
+              <tr class="empty-row">
+                <td colspan="7">
+                  <div class="empty-state">
+                    <mat-icon>inventory</mat-icon>
+                    <p>No stock items yet.</p>
+                    @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+                      <button mat-stroked-button color="primary" (click)="isAddingItem.set(true)">Add your first item</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+            @for (s of stockItems(); track s.id) {
+              <tr [class.low-stock]="s.isLowStock">
+                <td>{{ s.name }}</td>
+                <td>{{ s.categoryName }}</td>
+                <td>{{ s.departmentName }}</td>
+                <td><span class="qty-val">{{ s.quantity }}</span> {{ s.unit }}</td>
+                <td>{{ s.minimumLevel }} {{ s.unit }}</td>
+                <td>
+                  @if (s.isLowStock) {
+                    <span class="badge low">⚠ LOW STOCK</span>
+                  } @else {
+                    <span class="badge healthy">✓ OK</span>
+                  }
+                </td>
+                <td>
+                  @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+                    <button mat-icon-button color="primary" (click)="selectItemForRestock(s)" title="Restock / Remove">
+                      <mat-icon>swap_vertical_circle</mat-icon>
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+
+    <!-- Restock Slider Panel -->
+    @if (selectedItem()) {
+      <div class="adjust-panel glass-panel animate-fade-in">
+        <div class="adjust-header">
+          <h3>Adjust Quantity</h3>
+          <button mat-icon-button (click)="selectedItem.set(null)"><mat-icon>close</mat-icon></button>
+        </div>
+
+        <div class="adjust-content">
+          <p class="adjust-desc">Update quantity for <strong>{{ selectedItem()?.name }}</strong></p>
+          <div class="current-qty">Current Level: <span>{{ selectedItem()?.quantity }} {{ selectedItem()?.unit }}</span></div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Adjustment Amount (+ or -)</mat-label>
+            <input matInput type="number" [(ngModel)]="restockAmount" placeholder="e.g. 50 or -10">
+            <span matHelperText>Positive numbers add to stock. Negative numbers subtract from stock.</span>
+          </mat-form-field>
+
+          <div class="adjust-actions">
+            <button mat-button (click)="selectedItem.set(null)">Cancel</button>
+            <button mat-raised-button color="primary" (click)="submitRestock()" [disabled]="restockAmount === 0">Apply</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

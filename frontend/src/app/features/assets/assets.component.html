@@ -1,0 +1,366 @@
+<div class="assets-viewport">
+  <div class="header-section">
+    <div>
+      <h2 class="title-gradient">University Assets</h2>
+      <p class="subtitle">Search, filter, track status, scan QR codes and manage university equipment</p>
+    </div>
+
+    @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+      <button mat-raised-button color="primary" class="add-btn" (click)="isAddingAsset.set(true)" [disabled]="isEditingAsset()">
+        <mat-icon>add</mat-icon> Add Asset
+      </button>
+    }
+  </div>
+
+  <!-- Form card to add new Asset -->
+  @if (isAddingAsset()) {
+    <div class="add-form-container glass-panel animate-fade-in">
+      <div class="form-header">
+        <h3>Create Asset Record</h3>
+        <button mat-icon-button (click)="isAddingAsset.set(false)"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <form [formGroup]="assetForm" (ngSubmit)="onSubmitAsset()" class="asset-form">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Asset Name</mat-label>
+            <input matInput formControlName="name" placeholder="e.g. Dell Latitude 5420">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="categoryId">
+              @for (cat of categories(); track cat.id) {
+                <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+                @for (sub of cat.subCategories; track sub.id) {
+                  <mat-option [value]="sub.id">&nbsp;&nbsp;— {{ sub.name }}</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="departmentId">
+              @for (dept of departments(); track dept.id) {
+                <mat-option [value]="dept.id">{{ dept.name }} ({{ dept.code }})</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Location / Room</mat-label>
+            <input matInput formControlName="location" placeholder="e.g. CS Lab 2">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Brand</mat-label>
+            <input matInput formControlName="brand">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Model</mat-label>
+            <input matInput formControlName="model">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Serial Number</mat-label>
+            <input matInput formControlName="serialNumber">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Purchase Cost</mat-label>
+            <input matInput type="number" formControlName="purchaseCost">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Purchase Date</mat-label>
+            <input matInput type="date" formControlName="purchaseDate">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Warranty Expiry</mat-label>
+            <input matInput type="date" formControlName="warrantyExpiry">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <input matInput formControlName="description" placeholder="Additional notes or comments">
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="isAddingAsset.set(false)">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="assetForm.invalid || isSaving()">
+            <ng-container>
+              @if (isSaving()) { 
+                <mat-icon>hourglass_empty</mat-icon> Saving... 
+              } @else { 
+                <mat-icon>save</mat-icon> Save Asset 
+              }
+            </ng-container>
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Form card to edit Asset -->
+  @if (isEditingAsset()) {
+    <div class="edit-form-container glass-panel animate-fade-in">
+      <div class="form-header">
+        <h3>Edit Asset Record</h3>
+        <button mat-icon-button (click)="cancelEdit()"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <form [formGroup]="editForm" (ngSubmit)="onSubmitEditAsset()" class="asset-form">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Asset Name</mat-label>
+            <input matInput formControlName="name" placeholder="e.g. Dell Latitude 5420">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="categoryId">
+              @for (cat of categories(); track cat.id) {
+                <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+                @for (sub of cat.subCategories; track sub.id) {
+                  <mat-option [value]="sub.id">&nbsp;&nbsp;— {{ sub.name }}</mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="departmentId">
+              @for (dept of departments(); track dept.id) {
+                <mat-option [value]="dept.id">{{ dept.name }} ({{ dept.code }})</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Location / Room</mat-label>
+            <input matInput formControlName="location" placeholder="e.g. CS Lab 2">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Brand</mat-label>
+            <input matInput formControlName="brand">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Model</mat-label>
+            <input matInput formControlName="model">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Serial Number</mat-label>
+            <input matInput formControlName="serialNumber">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Purchase Cost</mat-label>
+            <input matInput type="number" formControlName="purchaseCost">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Purchase Date</mat-label>
+            <input matInput type="date" formControlName="purchaseDate">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Warranty Expiry</mat-label>
+            <input matInput type="date" formControlName="warrantyExpiry">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <input matInput formControlName="description" placeholder="Additional notes or comments">
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancelEdit()">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="editForm.invalid || isSaving()">
+            <ng-container>
+              @if (isSaving()) { 
+                <mat-icon>hourglass_empty</mat-icon> Updating... 
+              } @else { 
+                <mat-icon>update</mat-icon> Update Asset 
+              }
+            </ng-container>
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Search & Filter Controls -->
+  <div class="filter-panel glass-panel">
+    <div class="filter-grid">
+      <div class="search-input">
+        <mat-icon>search</mat-icon>
+        <input type="text" placeholder="Search by name, code, brand..." [(ngModel)]="filterSearch" (input)="onFilterChange()">
+      </div>
+
+      <div class="select-filter">
+        <select [(ngModel)]="filterDept" (change)="onFilterChange()">
+          <option value="">All Departments</option>
+          @for (d of departments(); track d.id) {
+            <option [value]="d.id">{{ d.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="select-filter">
+        <select [(ngModel)]="filterCat" (change)="onFilterChange()">
+          <option value="">All Categories</option>
+          @for (c of categories(); track c.id) {
+            <option [value]="c.id">{{ c.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="select-filter">
+        <select [(ngModel)]="filterStatus" (change)="onFilterChange()">
+          <option value="">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Assigned">Assigned</option>
+          <option value="UnderMaintenance">Under Maintenance</option>
+          <option value="Damaged">Damaged</option>
+          <option value="Lost">Lost</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-row">
+    <!-- Assets Table -->
+    <div class="table-container glass-panel" [class.shrink]="selectedAsset()">
+      <div class="table-header">
+        <span>Displaying {{ assets().length }} assets of {{ totalCount() }} total</span>
+      </div>
+
+      @if (isLoading()) {
+        <div class="loading-state">
+          <mat-spinner diameter="40"></mat-spinner>
+          <span>Loading assets...</span>
+        </div>
+      } @else {
+      <div class="table-wrapper">
+        <table class="assets-table">
+          <thead>
+            <tr>
+              <th>Asset ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Department</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (assets().length === 0) {
+              <tr class="empty-row">
+                <td colspan="7">
+                  <div class="empty-state">
+                    <mat-icon>inventory_2</mat-icon>
+                    <p>No assets found.</p>
+                    @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+                      <button mat-stroked-button color="primary" (click)="isAddingAsset.set(true)">Add your first asset</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+            @for (a of assets(); track a.id) {
+              <tr (click)="showAssetDetails(a)" class="clickable-row">
+                <td><span class="asset-code">{{ a.assetId }}</span></td>
+                <td>{{ a.name }}</td>
+                <td>{{ a.categoryName }}</td>
+                <td>{{ a.departmentName }}</td>
+                <td>{{ a.location }}</td>
+                <td><span class="badge" [class]="a.status">{{ a.status }}</span></td>
+                <td class="actions-cell">
+                  <button mat-icon-button matTooltip="View Details" (click)="$event.stopPropagation(); showAssetDetails(a)">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+                    <button mat-icon-button matTooltip="Edit" (click)="$event.stopPropagation(); openEditForm(a)">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button matTooltip="Delete" color="warn" (click)="$event.stopPropagation(); deleteAsset(a)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+
+    <!-- Asset Detail Panel -->
+    @if (selectedAsset()) {
+      <div class="detail-panel glass-panel animate-fade-in">
+        <div class="detail-header">
+          <h3>Asset Details</h3>
+          <button mat-icon-button (click)="closeAssetDetails()"><mat-icon>close</mat-icon></button>
+        </div>
+
+        <div class="detail-content">
+          <div class="qr-container">
+            <img [src]="'data:image/png;base64,' + selectedAsset()?.qrCodeBase64" alt="QR Code" class="qr-code">
+            <span class="qr-label">{{ selectedAsset()?.assetId }}</span>
+          </div>
+
+          <div class="info-section">
+            <h4>General Information</h4>
+            <div class="info-item"><span class="lbl">Name</span><span class="val">{{ selectedAsset()?.name }}</span></div>
+            <div class="info-item"><span class="lbl">Brand/Model</span><span class="val">{{ selectedAsset()?.brand }} / {{ selectedAsset()?.model }}</span></div>
+            <div class="info-item"><span class="lbl">Serial #</span><span class="val">{{ selectedAsset()?.serialNumber }}</span></div>
+            <div class="info-item"><span class="lbl">Category</span><span class="val">{{ selectedAsset()?.categoryName }}</span></div>
+            <div class="info-item"><span class="lbl">Department</span><span class="val">{{ selectedAsset()?.departmentName }}</span></div>
+            <div class="info-item"><span class="lbl">Current Location</span><span class="val">{{ selectedAsset()?.location }}</span></div>
+          </div>
+
+          <div class="info-section">
+            <h4>Financial Details</h4>
+            <div class="info-item"><span class="lbl">Cost</span><span class="val">{{ selectedAsset()?.purchaseCost | currency }}</span></div>
+            <div class="info-item"><span class="lbl">Purchase Date</span><span class="val">{{ selectedAsset()?.purchaseDate | date:'mediumDate' }}</span></div>
+            <div class="info-item"><span class="lbl">Warranty Exp</span><span class="val">{{ selectedAsset()?.warrantyExpiry | date:'mediumDate' }}</span></div>
+          </div>
+
+          <div class="info-section">
+            <h4>Status Management</h4>
+            <div class="info-item"><span class="lbl">Current Status</span><span class="badge" [class]="selectedAsset()?.status!">{{ selectedAsset()?.status }}</span></div>
+            
+            @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+              <div class="status-actions">
+                <button mat-stroked-button (click)="changeStatus(selectedAsset()!, 'Available')" [disabled]="selectedAsset()?.status === 'Available'">Available</button>
+                <button mat-stroked-button (click)="changeStatus(selectedAsset()!, 'UnderMaintenance')" [disabled]="selectedAsset()?.status === 'UnderMaintenance'">Maintenance</button>
+                <button mat-stroked-button (click)="changeStatus(selectedAsset()!, 'Damaged')" [disabled]="selectedAsset()?.status === 'Damaged'">Damaged</button>
+              </div>
+
+              <div class="edit-delete-actions">
+                <button mat-raised-button color="primary" (click)="openEditForm(selectedAsset()!)">
+                  <mat-icon>edit</mat-icon> Edit Asset
+                </button>
+                <button mat-raised-button color="warn" (click)="deleteAsset(selectedAsset()!)">
+                  <mat-icon>delete</mat-icon> Delete Asset
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+

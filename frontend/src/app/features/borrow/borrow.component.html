@@ -1,0 +1,98 @@
+<div class="borrow-viewport">
+  <div class="header-section">
+    <div>
+      <h2 class="title-gradient">Lab Borrow & Return Registry</h2>
+      <p class="subtitle">Request equipment, approve borrowing requests, track due dates, and process returns</p>
+    </div>
+
+    <button mat-raised-button color="primary" class="add-btn" (click)="isRequesting.set(true)">
+      <mat-icon>add</mat-icon> Submit Borrow Request
+    </button>
+  </div>
+
+  <!-- Request Form overlay -->
+  @if (isRequesting()) {
+    <div class="add-form-container glass-panel animate-fade-in">
+      <div class="form-header">
+        <h3>Equipment Borrow Request</h3>
+        <button mat-icon-button (click)="isRequesting.set(false)"><mat-icon>close</mat-icon></button>
+      </div>
+
+      <form [formGroup]="requestForm" (ngSubmit)="onSubmitRequest()" class="borrow-form">
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Select Asset</mat-label>
+            <mat-select formControlName="assetId">
+              @for (asset of availableAssets(); track asset.id) {
+                <mat-option [value]="asset.id">{{ asset.name }} ({{ asset.assetId }})</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Due Return Date</mat-label>
+            <input matInput type="date" formControlName="dueDate">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Justification / Remarks</mat-label>
+            <textarea matInput formControlName="remarks" rows="2"></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="isRequesting.set(false)">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="requestForm.invalid">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Borrow Records Table -->
+  <div class="table-container glass-panel">
+    <div class="table-wrapper">
+      <table class="borrow-table">
+        <thead>
+          <tr>
+            <th>Asset Name</th>
+            <th>Borrower</th>
+            <th>Request Date</th>
+            <th>Due Date</th>
+            <th>Fine</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of borrowRecords(); track r.id) {
+            <tr>
+              <td>{{ r.assetName }}</td>
+              <td>{{ r.borrowerName }}</td>
+              <td>{{ r.requestDate | date:'mediumDate' }}</td>
+              <td>{{ r.dueDate | date:'mediumDate' }}</td>
+              <td>{{ r.fine | currency:'PKR' }}</td>
+              <td><span class="badge" [class]="r.status">{{ r.status }}</span></td>
+              <td>
+                <div class="action-buttons">
+                  @if (authService.hasRole(['SuperAdmin', 'InventoryManager'])) {
+                    @if (r.status === 'Requested') {
+                      <button mat-flat-button color="primary" (click)="approveRequest(r)">Approve</button>
+                    }
+                    @if (r.status === 'Approved') {
+                      <button mat-flat-button color="accent" (click)="issueItem(r)">Issue Item</button>
+                    }
+                    @if (r.status === 'Issued') {
+                      <button mat-flat-button color="warn" (click)="returnItem(r)">Return Item</button>
+                    }
+                  } @else {
+                    <span class="no-actions">No actions</span>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

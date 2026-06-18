@@ -1,0 +1,119 @@
+.borrow-viewport {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-section h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.add-btn {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+
+/* Request overlay form */
+.add-form-container {
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Table layout */
+.table-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.borrow-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.borrow-table th {
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.borrow-table td {
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons button {
+  font-size: 11px !important;
+  padding: 0 12px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+}
+
+.no-actions {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Status badges */
+.badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.Requested { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+.badge.Approved { background: rgba(59, 130, 246, 0.1); color: var(--color-info); }
+.badge.Issued { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
+.badge.Returned { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); }
+.badge.Overdue { background: rgba(239, 68, 68, 0.1); color: var(--color-danger); }
